@@ -1,0 +1,19 @@
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件和日志
+*.tmp
+*.log
+*~
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# 密钥和环境变量（绝对不要上传）
+.env
+.env.*
+*.key
+*.pem

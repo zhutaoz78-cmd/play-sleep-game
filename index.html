@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注意力游戏 · 清醒挑战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" id="app">
+  <header class="topbar">
+    <div>
+      <h1>注意力游戏</h1>
+      <p class="tagline">视觉冲突 + 极速心算，专治打瞌睡</p>
+    </div>
+    <button class="ghost" id="homeBtn" type="button">首页</button>
+  </header>
+
+  <section id="homeScreen" class="screen">
+    <div class="hero">
+      <div class="hero-word" aria-hidden="true"><span class="c-red">黄</span><span class="c-blue">红</span><span class="c-green">蓝</span></div>
+      <h2>清醒挑战</h2>
+      <p>颜色题和心算题随机轰炸，限时作答、3 条命、连击加分，越答越快。走神一下，就扣一条命。</p>
+      <div class="difficulty" role="group" aria-label="难度">
+        <button type="button" data-difficulty="easy">简单</button>
+        <button type="button" data-difficulty="normal" class="active">普通</button>
+        <button type="button" data-difficulty="hell">地狱</button>
+      </div>
+      <button class="primary big" id="startChallenge" type="button">开始清醒挑战</button>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card" id="startStroop" type="button">
+        <strong>颜色干扰</strong>
+        <span>只点文字的颜色，不要读字</span>
+      </button>
+      <button class="mode-card" id="startMath" type="button">
+        <strong>极速心算</strong>
+        <span>加减乘随机出题，拼反应</span>
+      </button>
+      <button class="mode-card" id="startSchulte" type="button">
+        <strong>舒尔特方格</strong>
+        <span>按顺序点数字，练快速扫视</span>
+      </button>
+    </div>
+
+    <section class="records">
+      <h3>我的战绩</h3>
+      <div id="recordsBox" class="records-box">还没有记录，打一局试试。</div>
+    </section>
+  </section>
+
+  <section id="gameScreen" class="screen hidden">
+    <div class="stats">
+      <div class="stat"><b id="scoreStat">0</b><span>分数</span></div>
+      <div class="stat"><b id="livesStat">♥♥♥</b><span>生命</span></div>
+      <div class="stat"><b id="comboStat">0</b><span>连击</span></div>
+      <div class="stat"><b id="countStat">0</b><span>已答</span></div>
+    </div>
+    <div class="timer-track"><div id="timerBar" class="timer-bar"></div></div>
+    <p id="promptText" class="prompt"></p>
+    <div id="questionBox" class="question-box"></div>
+    <div id="choicesBox" class="choices"></div>
+    <p id="feedbackText" class="feedback" aria-live="polite"></p>
+    <button class="ghost wide" id="quitBtn" type="button">退出本局</button>
+  </section>
+
+  <section id="schulteScreen" class="screen hidden">
+    <div class="stats">
+      <div class="stat"><b id="schulteNext">1</b><span>下一个</span></div>
+      <div class="stat"><b id="schulteTime">0.0 秒</b><span>用时</span></div>
+      <div class="stat"><b id="schulteMistakes">0</b><span>点错</span></div>
+    </div>
+    <div class="difficulty" role="group" aria-label="方格大小">
+      <button type="button" data-size="4">4×4</button>
+      <button type="button" data-size="5" class="active">5×5</button>
+      <button type="button" data-size="6">6×6</button>
+    </div>
+    <p class="prompt">按 1、2、3… 的顺序依次点击，眼睛尽量少移动</p>
+    <div id="schulteGrid" class="schulte-grid"></div>
+    <button class="ghost wide" id="schulteQuitBtn" type="button">退出本局</button>
+  </section>
+
+  <section id="resultScreen" class="screen hidden">
+    <div class="result-card">
+      <p class="result-label">本局结束</p>
+      <div class="awake-index"><b id="awakeIndex">0</b><span>清醒指数</span></div>
+      <p id="resultComment" class="result-comment"></p>
+      <div class="stats">
+        <div class="stat"><b id="resultScore">0</b><span>分数</span></div>
+        <div class="stat"><b id="resultAccuracy">0%</b><span>正确率</span></div>
+        <div class="stat"><b id="resultCombo">0</b><span>最高连击</span></div>
+      </div>
+      <button class="primary big" id="againBtn" type="button">再来一局</button>
+      <button class="ghost wide" id="resultHomeBtn" type="button">回首页</button>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
