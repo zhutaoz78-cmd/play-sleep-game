@@ -27,4 +27,4 @@
 
 ## 发布
 
-改完一个阶段 commit 一次，push 到 GitHub 仓库 `zhutaoz78-cmd/-`（仓库名就是一个连字符，桌面文件夹名用 `attention-game`）。
+改完一个阶段 commit 一次，push 到 GitHub 仓库 `zhutaoz78-cmd/play-sleep-game`（桌面文件夹名用 `attention-game`）。

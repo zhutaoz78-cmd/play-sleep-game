@@ -29,6 +29,6 @@
 ## 版本管理
 
 这个项目用 Git 管理版本，代码托管在 GitHub：
-https://github.com/zhutaoz78-cmd/-
+https://github.com/zhutaoz78-cmd/play-sleep-game
 
 改完一个阶段就 `git commit` 存档，`git push` 上传到 GitHub；想同步最新版就 `git pull`。
